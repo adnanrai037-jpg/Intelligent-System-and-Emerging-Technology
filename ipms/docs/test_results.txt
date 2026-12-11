@@ -1,0 +1,53 @@
+============================= test session starts ==============================
+platform linux -- Python 3.13.18, pytest-9.1.1, pluggy-1.6.0 -- /usr/local/bin/python3
+cachedir: .pytest_cache
+rootdir: /home/claude/ipms
+plugins: platformdirs-4.13.5, anyio-4.15.1
+collecting ... collected 44 items
+
+tests/test_access_control.py::test_TC19_unauthenticated_requests_rejected PASSED [  2%]
+tests/test_access_control.py::test_TC20_clinician_sees_only_assigned_patients PASSED [  4%]
+tests/test_access_control.py::test_TC21_clinician_cannot_read_unassigned_patient_and_is_audited PASSED [  6%]
+tests/test_access_control.py::test_TC22_patient_sees_only_own_data PASSED [  9%]
+tests/test_access_control.py::test_TC23_admin_cannot_view_clinical_data PASSED [ 11%]
+tests/test_access_control.py::test_TC24_device_ingest_requires_valid_key PASSED [ 13%]
+tests/test_access_control.py::test_TC25_account_lockout_after_repeated_failures PASSED [ 15%]
+tests/test_access_control.py::test_TC26_tampered_or_garbage_token_rejected PASSED [ 18%]
+tests/test_access_control.py::test_TC27_passwords_hashed_and_policy_enforced PASSED [ 20%]
+tests/test_access_control.py::test_TC28_security_headers_present PASSED  [ 22%]
+tests/test_access_control.py::test_TC29_schema_holds_no_direct_identifiers PASSED [ 25%]
+tests/test_access_control.py::test_TC30_erasure_export_and_retention PASSED [ 27%]
+tests/test_alerts.py::test_TC12_critical_alert_contains_patient_vitals_timestamp_and_clinician PASSED [ 29%]
+tests/test_alerts.py::test_TC13_repeated_critical_updates_one_alert_alert_fatigue_control PASSED [ 31%]
+tests/test_alerts.py::test_TC14_warning_notice_needs_persistence PASSED  [ 34%]
+tests/test_alerts.py::test_TC15_normal_readings_never_alert PASSED       [ 36%]
+tests/test_alerts.py::test_TC16_alert_reaches_only_assigned_clinician_via_api PASSED [ 38%]
+tests/test_alerts.py::test_TC17_acknowledge_flow_and_cross_clinician_denied PASSED [ 40%]
+tests/test_alerts.py::test_TC18_ml_early_warning_before_rule_thresholds PASSED [ 43%]
+tests/test_edge_gateway.py::test_TC36_spool_survives_outage_and_replays_in_order PASSED [ 45%]
+tests/test_edge_gateway.py::test_TC37_duplicates_dropped_at_edge PASSED  [ 47%]
+tests/test_edge_gateway.py::test_TC38_implausible_values_sanitised_before_leaving_premises PASSED [ 50%]
+tests/test_edge_gateway.py::test_TC39_local_alarm_when_cloud_unreachable PASSED [ 52%]
+tests/test_ml_model.py::test_TC40_model_meets_minimum_performance_gates PASSED [ 54%]
+tests/test_ml_model.py::test_TC41_model_beats_rule_baseline_on_false_alerts PASSED [ 56%]
+tests/test_ml_model.py::test_TC42_predictor_handles_missing_inputs PASSED [ 59%]
+tests/test_ml_model.py::test_TC43_obvious_cases_classified_sensibly PASSED [ 61%]
+tests/test_ml_model.py::test_TC44_feature_schema_stable PASSED           [ 63%]
+tests/test_quality_handling.py::test_TC01_implausible_value_is_sensor_fault_not_clinical PASSED [ 65%]
+tests/test_quality_handling.py::test_TC02_all_sensors_missing_is_insufficient_data_never_normal PASSED [ 68%]
+tests/test_quality_handling.py::test_TC03_single_artefact_spike_does_not_raise_critical_alert PASSED [ 70%]
+tests/test_quality_handling.py::test_TC04_sustained_shift_is_confirmed_and_alerts PASSED [ 72%]
+tests/test_quality_handling.py::test_TC05_duplicate_reading_is_idempotent PASSED [ 75%]
+tests/test_quality_handling.py::test_TC06_delayed_critical_still_alerts_and_is_flagged PASSED [ 77%]
+tests/test_quality_handling.py::test_TC07_out_of_order_reading_is_stored_without_breaking_state PASSED [ 79%]
+tests/test_quality_handling.py::test_TC08_sensor_dropout_raises_fault_notice_not_normal PASSED [ 81%]
+tests/test_quality_handling.py::test_TC09_signal_loss_watchdog_and_auto_resolve PASSED [ 84%]
+tests/test_quality_handling.py::test_TC10_glucose_ignored_for_non_diabetic PASSED [ 86%]
+tests/test_quality_handling.py::test_TC11_unknown_patient_rejected PASSED [ 88%]
+tests/test_thresholds.py::test_TC31_valid_threshold_change_is_saved_and_audited PASSED [ 90%]
+tests/test_thresholds.py::test_TC32_unsafe_thresholds_rejected PASSED    [ 93%]
+tests/test_thresholds.py::test_TC33_reason_is_mandatory PASSED           [ 95%]
+tests/test_thresholds.py::test_TC34_clinician_cannot_change_unassigned_patient PASSED [ 97%]
+tests/test_thresholds.py::test_TC35_personalised_limits_change_classification PASSED [100%]
+
+============================== 44 passed in 9.23s ==============================

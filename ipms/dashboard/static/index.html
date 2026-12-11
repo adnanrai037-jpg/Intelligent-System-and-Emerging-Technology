@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en-GB" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MedLink IPMS – clinician dashboard</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<div id="live" class="sr" aria-live="assertive"></div>
+
+<section id="login">
+  <div class="login-art">
+    <div>
+      <div class="mark"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M1 14h7l3-9 5 18 4-13 3 4h10" fill="none" stroke="#6CC4CC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>MedLink</div>
+      <h1>Know who needs you first.</h1>
+      <p>Remote monitoring for patients with hypertension, diabetes and cardiac arrhythmia. Vital signs stream in, the model flags early deterioration, and the assigned clinician is alerted.</p>
+    </div>
+    <svg class="trace" viewBox="0 0 1200 150" preserveAspectRatio="none" aria-hidden="true">
+      <path class="ghost" d="M0 90H170l14-6 14 6h60l12 12 14-62 18 100 16-60 12 16h70l14-6 14 6h90l12 12 14-62 18 100 16-60 12 16h120l14-6 14 6h70l12 12 14-62 18 100 16-60 12 16h200"/>
+      <path d="M0 90H170l14-6 14 6h60l12 12 14-62 18 100 16-60 12 16h70l14-6 14 6h90l12 12 14-62 18 100 16-60 12 16h120l14-6 14 6h70l12 12 14-62 18 100 16-60 12 16h200"/>
+    </svg>
+    <div class="foot">Educational prototype. Every patient shown is synthetic.</div>
+  </div>
+  <form class="login-form" id="loginForm" autocomplete="off">
+    <h2>Sign in</h2>
+    <p class="lead">Use your clinic account.</p>
+    <div class="field"><label for="u">Username</label><input id="u" name="username" required autocomplete="username"></div>
+    <div class="field"><label for="p">Password</label><input id="p" name="password" type="password" required autocomplete="current-password"></div>
+    <div id="loginErr" class="err" role="alert"></div>
+    <button class="btn primary" type="submit">Sign in</button>
+    <div class="demo-box">
+      <strong>Educational prototype – synthetic data only.</strong><br>
+      Demo accounts (password <code>Demo-Passw0rd!</code>):
+      <div style="margin-top:6px">
+        <button type="button" data-demo="dr.khan">dr.khan (clinician)</button>
+        <button type="button" data-demo="dr.osei">dr.osei (clinician)</button>
+        <button type="button" data-demo="admin">admin</button>
+        <button type="button" data-demo="patient.p-0001">patient.p-0001</button>
+      </div>
+    </div>
+  </form>
+</section>
+
+<div id="app" class="hidden">
+  <header class="top">
+    <div class="brand"><svg viewBox="0 0 34 26" aria-hidden="true"><path d="M1 14h7l3-9 5 18 4-13 3 4h10" fill="none" stroke="#6CC4CC" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>MedLink<small id="roleLabel"></small></div>
+    <span class="synthetic" title="No real patient data is used anywhere in this system">Synthetic data</span>
+    <div class="spacer"></div>
+    <span class="who" id="who"></span>
+    <button class="btn small" id="soundBtn" aria-pressed="false" title="Play a tone when a new critical alert arrives">Alert tone: off</button>
+    <button class="btn small" id="themeBtn">Dark mode</button>
+    <button class="btn small" id="modelBtn">Model card</button>
+    <button class="btn small" id="logoutBtn">Sign out</button>
+  </header>
+  <div id="view"></div>
+</div>
+
+<dialog id="dlg"></dialog>
+
+<script src="vendor/chart.umd.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

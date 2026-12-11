@@ -1,0 +1,11 @@
+# Edge tier: sensor simulator + store-and-forward gateway (no ML / web stack needed)
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 IPMS_SPOOL=/spool/edge_spool.db
+WORKDIR /app
+COPY requirements-edge.txt .
+RUN pip install --no-cache-dir -r requirements-edge.txt
+COPY ipms/__init__.py ipms/common.py ipms/simulator.py ipms/demo_config.py ./ipms/
+COPY ipms/edge ./ipms/edge
+RUN useradd -r -u 10002 edge && mkdir /spool && chown edge /spool
+USER edge
+CMD ["python", "-m", "ipms.edge.simulate", "--scenario", "demo", "--patients", "12", "--tick", "3"]

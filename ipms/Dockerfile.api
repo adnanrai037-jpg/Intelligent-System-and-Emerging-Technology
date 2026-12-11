@@ -1,0 +1,15 @@
+# Cloud tier: API + ML inference + dashboard (static files) - non-root, minimal image
+FROM python:3.12-slim
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 IPMS_DB=/data/ipms.db
+WORKDIR /app
+COPY requirements-api.txt .
+RUN pip install --no-cache-dir -r requirements-api.txt
+COPY ipms ./ipms
+COPY models ./models
+COPY dashboard ./dashboard
+COPY scripts/entrypoint.sh ./entrypoint.sh
+RUN useradd -r -u 10001 ipms && mkdir /data && chown ipms /data && chmod +x entrypoint.sh
+USER ipms
+EXPOSE 8000
+HEALTHCHECK --interval=15s --timeout=3s --start-period=120s CMD python -c "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')" || exit 1
+CMD ["./entrypoint.sh"]

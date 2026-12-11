@@ -1,0 +1,30 @@
+# IPMS - two-tier (edge / cloud) deployment.   docker compose up --build   ->  http://localhost:8000
+services:
+  api:                                   # CLOUD TIER: REST API, ML inference, storage, dashboard
+    build: { context: ., dockerfile: Dockerfile.api }
+    ports: ["8000:8000"]
+    environment:
+      IPMS_SECRET: ${IPMS_SECRET:-change-me-demo-only-secret-0123456789abcdef}   # JWT signing key - set a real one
+      IPMS_DEVICE_KEY: ${IPMS_DEVICE_KEY:-demo-device-key-change-me}
+      IPMS_SIGNAL_LOSS_SECONDS: "45"     # demo: sampling is compressed (3 s ~ 5 min)
+      IPMS_LATE_AFTER_SECONDS: "20"
+      IPMS_RETENTION_DAYS: "365"
+    volumes: [ "ipms-data:/data" ]
+    read_only: true                      # hardening: immutable container filesystem
+    tmpfs: [ "/tmp" ]
+    security_opt: [ "no-new-privileges:true" ]
+    cap_drop: [ "ALL" ]
+    restart: unless-stopped
+  edge:                                  # EDGE TIER: simulated wearable feed + store-and-forward gateway
+    build: { context: ., dockerfile: Dockerfile.edge }
+    depends_on: { api: { condition: service_healthy } }
+    environment:
+      IPMS_API: http://api:8000
+      IPMS_DEVICE_KEY: ${IPMS_DEVICE_KEY:-demo-device-key-change-me}
+    volumes: [ "edge-spool:/spool" ]
+    security_opt: [ "no-new-privileges:true" ]
+    cap_drop: [ "ALL" ]
+    restart: unless-stopped
+volumes:
+  ipms-data: {}
+  edge-spool: {}
